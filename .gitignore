@@ -18,3 +18,5 @@ node_modules/
 # Environment
 .env
 .env.local
+.vercel
+.env*

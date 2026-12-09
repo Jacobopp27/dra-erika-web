@@ -1,0 +1,9 @@
+# Archivos de desarrollo que no deben publicarse en el sitio
+CLAUDE.md
+.mcp.json
+.claude
+.claude-flow
+.gitignore
+.vercelignore
+.env*
+.vercel

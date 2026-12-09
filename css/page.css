@@ -1,0 +1,162 @@
+/* =========================================================
+   Subpáginas (guías y páginas legales).
+   Se carga después de home.css y reutiliza sus variables,
+   encabezado, pie, botones y enlaces.
+   ========================================================= */
+
+/* ---------- Encabezado de página ---------- */
+
+.page-hero { position: relative; overflow: hidden; padding: clamp(3rem, 7vw, 6rem) 0 clamp(3rem, 6vw, 5rem); border-bottom: 1px solid #E6DDD3; }
+.page-hero .wrap { position: relative; z-index: 1; }
+.page-hero__kicker { color: var(--cocoa-soft); margin-bottom: 1.25rem; }
+.page-hero__title {
+  font-family: var(--serif); font-weight: 500;
+  font-size: clamp(2.6rem, 5.6vw, 5rem); line-height: 1; letter-spacing: -0.015em;
+  max-width: 16ch; margin-bottom: 1.75rem; text-wrap: balance;
+}
+.page-hero__lead { max-width: 38rem; font-size: 1.125rem; color: var(--cocoa-soft); margin-bottom: 2rem; }
+.page-hero__meta { font-size: .9375rem; color: var(--cocoa-soft); margin: 0; }
+
+.page-hero .fan--page {
+  position: absolute; z-index: 0;
+  right: max(-6rem, calc((100vw - var(--wrap)) / 2 - 8rem));
+  bottom: 0;
+  width: clamp(18rem, 38vw, 34rem); height: auto; aspect-ratio: 1 / 1;
+  translate: 0 46%;
+}
+.fan--page line { stroke-width: .9; }
+
+.page-hero--legal .page-hero__title { font-size: clamp(2.3rem, 4.6vw, 3.9rem); max-width: 20ch; }
+
+/* ---------- Documento con índice lateral ---------- */
+
+.doc {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  padding-top: clamp(3rem, 6vw, 5rem);
+  padding-bottom: var(--section);
+}
+
+.toc { position: sticky; top: 6.5rem; align-self: start; font-size: .9375rem; }
+.toc__title { font-weight: 600; margin-bottom: .75rem; }
+.toc ol { border-left: 1px solid #E2D8CD; }
+.toc a {
+  display: block; padding: .35rem 0 .35rem 1rem; margin-left: -1px;
+  color: var(--cocoa-soft); text-decoration: none; line-height: 1.35;
+  border-left: 1px solid transparent; transition: color .2s ease, border-color .2s ease;
+}
+.toc a:hover { color: var(--cocoa); border-left-color: var(--sand); }
+
+.doc__body { min-width: 0; max-width: 46rem; }
+
+.block { padding-bottom: clamp(3rem, 6vw, 4.5rem); }
+.block + .block { padding-top: clamp(3rem, 6vw, 4.5rem); border-top: 1px solid #E6DDD3; }
+.block > h2 {
+  font-family: var(--serif); font-weight: 500;
+  font-size: clamp(2rem, 3.6vw, 2.9rem); line-height: 1.06; letter-spacing: -0.01em;
+  margin-bottom: 1.4rem; text-wrap: balance;
+}
+.block p, .block li { max-width: 40rem; }
+.block p a, .block li a, .faq a { color: var(--sand-ink); text-decoration-color: var(--sand); text-underline-offset: .25em; }
+.block strong { font-weight: 600; }
+.lead { font-size: 1.1875rem; color: var(--cocoa-soft); }
+
+/* Recuadro destacado (analogía, cierre de guía) */
+.aside {
+  background: var(--mauve); padding: clamp(1.5rem, 3vw, 2.25rem);
+  margin: 2rem 0 0; border-radius: 3px;
+}
+.aside__title { font-family: var(--serif); font-size: 1.6rem; font-weight: 500; line-height: 1.2; margin-bottom: .75rem; }
+.aside p:last-child { margin-bottom: 0; }
+
+/* Lista de definiciones en dos columnas (hábitos, qué mide) */
+.pairs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(1.5rem, 3vw, 2.5rem); margin-top: 2rem; border-top: 1px solid #E2D8CD; }
+.pairs > div { padding: 1.5rem 0 1.6rem; border-bottom: 1px solid #E2D8CD; }
+.pairs dt { font-family: var(--serif); font-size: 1.55rem; font-weight: 500; line-height: 1.15; margin-bottom: .45rem; }
+.pairs dd { color: var(--cocoa-soft); font-size: 1rem; }
+
+/* Lista simple con raya */
+.dash { margin: 1.5rem 0; }
+.dash li { position: relative; padding-left: 1.4rem; margin-bottom: .6rem; }
+.dash li::before { content: ""; position: absolute; left: 0; top: .8em; width: .6rem; height: 1px; background: var(--sand-ink); }
+
+/* Pasos (secuencia real) */
+.steps { counter-reset: step; margin-top: 2rem; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); gap: 0 1rem; padding: 1.4rem 0; border-top: 1px solid #E2D8CD; }
+.steps li:last-child { border-bottom: 1px solid #E2D8CD; }
+.steps li::before { content: counter(step); font-family: var(--serif); font-size: 2.4rem; line-height: 1; color: var(--sand-ink); }
+.steps h3 { font-family: var(--serif); font-size: 1.55rem; font-weight: 500; line-height: 1.2; margin-bottom: .3rem; }
+.steps p { margin: 0; color: var(--cocoa-soft); }
+
+/* Tabla comparativa */
+.table-wrap { overflow-x: auto; margin-top: 2rem; }
+.compare { width: 100%; border-collapse: collapse; font-size: 1rem; min-width: 34rem; }
+.compare caption { text-align: left; color: var(--cocoa-soft); font-size: .9375rem; padding-bottom: .75rem; }
+.compare th, .compare td { text-align: left; vertical-align: top; padding: 1rem 1.25rem 1rem 0; border-bottom: 1px solid #E2D8CD; }
+.compare thead th { font-family: var(--serif); font-size: 1.4rem; font-weight: 500; border-bottom-color: var(--cocoa); }
+.compare tbody th { font-weight: 600; width: 28%; }
+.compare td { color: var(--cocoa-soft); }
+
+/* Preguntas frecuentes */
+.faq { margin-top: 1.5rem; border-top: 1px solid #E2D8CD; }
+.faq details { border-bottom: 1px solid #E2D8CD; }
+.faq summary {
+  list-style: none; cursor: pointer; position: relative;
+  font-family: var(--serif); font-size: 1.45rem; font-weight: 500; line-height: 1.25;
+  padding: 1.25rem 2.5rem 1.25rem 0;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::before, .faq summary::after {
+  content: ""; position: absolute; right: .35rem; top: 50%; width: .9rem; height: 1px; background: var(--cocoa);
+  transition: transform .2s ease;
+}
+.faq summary::after { transform: rotate(90deg); }
+.faq details[open] summary::after { transform: rotate(0deg); }
+.faq details p { color: var(--cocoa-soft); padding-bottom: 1.5rem; margin: 0; max-width: 40rem; }
+
+/* ---------- Cierre de subpáginas ---------- */
+
+.page-close { background: var(--cocoa); color: var(--cream); padding: var(--section) 0; }
+.page-close .h2 { max-width: 16ch; margin-bottom: 1.5rem; }
+.page-close p { max-width: 34rem; color: #CDBFB4; font-size: 1.125rem; margin-bottom: 2.25rem; }
+.page-close .btn { background: var(--cream); color: var(--cocoa); }
+.page-close .btn:hover { background: #fff; }
+.page-close .hero__actions { gap: 1.1rem 2rem; }
+
+/* ---------- Páginas legales ---------- */
+
+.legal-box { background: var(--paper); border-left: 2px solid var(--sand); padding: 1.25rem 1.5rem; margin: 1.5rem 0; }
+.legal-box p { margin-bottom: .6rem; }
+.legal-box p:last-child { margin-bottom: 0; }
+.legal .block > h2 { font-size: clamp(1.7rem, 2.8vw, 2.2rem); }
+.legal .block { padding-bottom: 2.5rem; }
+.legal .block + .block { padding-top: 2.5rem; }
+
+/* ---------- Responsivo ---------- */
+
+@media (max-width: 920px) {
+  .doc { grid-template-columns: 1fr; }
+  .toc { position: static; padding: 1.25rem 1.5rem; background: var(--paper); border-radius: 3px; }
+  .page-hero .fan--page { opacity: .45; right: -6rem; }
+}
+
+@media (max-width: 600px) {
+  .pairs { grid-template-columns: 1fr; }
+  .steps li { grid-template-columns: 2.5rem minmax(0, 1fr); }
+  .steps li::before { font-size: 2rem; }
+  .faq summary { font-size: 1.3rem; }
+  .compare { min-width: 0; font-size: .875rem; }
+  .compare th, .compare td { padding: .8rem .6rem .8rem 0; }
+  .compare thead th { font-size: 1.15rem; }
+  .compare tbody th { width: 30%; }
+  .page-hero .fan--page { display: none; }
+}
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.nav__list a[aria-current="page"] { color: var(--cocoa); border-bottom-color: var(--sand); }
+
+/* Listas sin clase dentro del contenido (páginas legales) */
+.block ul:not([class]) { margin: 1.25rem 0; }
+.block ul:not([class]) li { position: relative; padding-left: 1.4rem; margin-bottom: .7rem; }
+.block ul:not([class]) li::before { content: ""; position: absolute; left: 0; top: .8em; width: .6rem; height: 1px; background: var(--sand-ink); }

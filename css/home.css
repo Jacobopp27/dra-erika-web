@@ -389,15 +389,18 @@ cite { font-style: italic; }
 
 /* ---------- Responsivo ---------- */
 
+.nav__list a, .top__cta { white-space: nowrap; }
+
 @media (max-width: 1080px) {
-  .nav__list { gap: 1.25rem; }
   .svc { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .svc__price { justify-self: start; }
 }
 
-@media (max-width: 920px) {
+/* El menú completo necesita unos 1100 px; por debajo pasa al botón "Menú". */
+@media (max-width: 1100px) {
   .menu-btn { display: inline-block; }
-  .top__cta { display: none; }
+  .top__cta { margin-left: auto; }
+  .brand { margin-right: 0; }
   .nav { position: absolute; left: 0; right: 0; top: 100%; }
   .nav__list {
     display: none; flex-direction: column; gap: 0;
@@ -406,6 +409,11 @@ cite { font-style: italic; }
   }
   .nav__list.is-open { display: flex; }
   .nav__list a { display: block; padding: .85rem 0; font-size: 1.0625rem; color: var(--cocoa); border-bottom: 1px solid #EEE6DD; }
+}
+
+@media (max-width: 920px) {
+  .top__cta { display: none; }
+  .menu-btn { margin-left: auto; }
 
   .hero__grid { grid-template-columns: 1fr; }
   .hero__text { padding-bottom: 0; }
